@@ -313,3 +313,20 @@ LLM 拼权限判断超复杂
 
 # 合成门店名，固定种子离线样本，不对应真实主体。
 示例林荫店
+
+# Specific ordinary phrases reviewed against OTA 0.23 name-shape findings.
+刚发布完
+探明完整集
+文件超
+复杂度超
+单刚好
+多强
+
+# v3.5.0: public upstream commit and literal synthetic decimal/clock fixtures.
+e57c55b7a092f31d0c49bd1ade6deac22bdbeec1
+123456789012345678901234567890.01
+123456789012345678901234567890.03
+1700000000.0
+
+# v3.5.1: exact public upstream commit, not a tenant resource or credential.
+de79210e841931d5efd14854183f75a0c5b9b4ae

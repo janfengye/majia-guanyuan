@@ -4,7 +4,7 @@
 > Compatible with **Claude Code** · **OpenClaw** · **Codex** · **Hermes (gbrain)** and any agent that recognizes `SKILL.md` frontmatter.
 > Battle-tested with 60+ ETL create/refactor/repair operations + governance scans + custom chart injection debugging.
 
-[![Skill Version](https://img.shields.io/badge/skill-v3.2.2-blue)](./SKILL.md)
+[![Skill Version](https://img.shields.io/badge/skill-v3.5.6-blue)](./SKILL.md)
 [![GitHub Release](https://img.shields.io/github/v/release/maojiebc/majia-guanyuan?label=release&color=success)](https://github.com/maojiebc/majia-guanyuan/releases)
 [![skills.sh](https://skills.sh/b/maojiebc/majia-guanyuan)](https://skills.sh/maojiebc/majia-guanyuan)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -18,12 +18,20 @@
 
 **[中文 README](README.md)** · English ↓
 
+**New dashboard evidence tools:** capture local draft definitions, read raw values with resolved page defaults, verify a named field in a specific row, and recheck changed formulas or filters. Read-only comparison on two real dashboards passed 16 positive assertions and rejected 5 deliberately wrong claims. See the [guide](references/dashboard-evidence.md) and [verification scope](docs/dashboard-evidence-validation.md). Thanks to [JeremyWXL/guanbi-agent-builder](https://github.com/JeremyWXL/guanbi-agent-builder) for the workflow inspiration; [source and MIT notice](ATTRIBUTIONS.md).
+
 **Latest mobile example:** [V2 offline demo and source](examples/store-mobile-scorecard-v2/README.md) · [ETL and metric definitions](references/part-c-store-mobile-scorecard-v2.md).
 
 ---
 
 
-**Compatibility update:** verify CLI binaries and installed official Skills separately. Use `guands form` for standard form structure changes; old scaffold API examples are compatibility references. See [current compatibility notes](references/official-cli-compatibility.md) for metric output and write-state changes.
+**Compatibility update:** aligned with guancli 1.0.66 / guanskill 0.1.47. Inspect single-query request plans before fetching; use the official metric creation flow and reconcile uncertain results before retrying. Existing page schema files are preserved by default. See [compatibility notes](references/official-cli-compatibility.md).
+
+**Independent extraction acceptance:** after chunked reading, verify planned coverage, non-overlap, actual row scope and file evidence locally; receive an acceptance report and source note. See the [guide](references/extraction-evidence.md) and [bounded real validation](docs/extraction-evidence-validation.md).
+
+## Restricted queries
+
+When direct SQL is unavailable, use the restricted-query guide. Small aggregate previews include provenance; large datasets can be read in counted, resumable chunks. Unknown timed-out requests are held for review. See the [guide](references/restricted-query-playbook.md), [extraction workflow](references/bounded-extraction.md), and [validation limits](docs/restricted-query-validation.md).
 
 ## Overview
 
@@ -34,12 +42,13 @@ Two layers:
 - **💪 Battle-tested layer (the body of this skill)**: only the hard bones official DSL/commands can't reach — 3 pillars: ① **governance & engine traps** (Part B whole-warehouse ETL governance judgment + 10-category engine error manual + dual-source audit + B-17 full-chain rewrite) ② **front-end injection & publish state machine** (Part C custom chart injection debugging + Part C-12 HTML application dashboard descriptor patch + Part D v7 draft-release state-machine bypass + phoneLayout) ③ **reverse-engineering & methodology** (Part E SuperApp open-app reverse-engineering + AI-native ADS data-architecture methodology + restaurant BI formula library).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/maojiebc/majia-guanyuan/main/docs/architecture.png" alt="majia-guanyuan v3.2.1 · Majia Battle-Tested Edition architecture: official family routing layer (guancli 1.0.62 query / guanvis 0.1.49 card-build & publish & screenshot & live / guanetl 0.1.37 ETL / guanwf 0.1.836 dataflow / guands 0.1.35 data sources / guanmetric 0.1.18 metric writes, six components) + this skill's battle-tested layer 3 pillars — ① governance & engine traps (Part B whole-warehouse ETL governance judgment + 10-category engine error manual + dual-source field audit + B-17 full-chain rewrite/ExecPlan) ② front-end injection & publish state machine (Part C custom chart HTML/JS injection debugging + Part C-12 HTML application dashboard descriptor patch linking dataView + Part D v7 draft-release state-machine bypass + customChart autoBootstrap + mobile phoneLayout ZIP inject) ③ reverse-engineering & methodology (Part E SuperApp open-app reverse-engineering + legacy form compatibility + LLM bridge ILLEGAL_JSON_RES triple-path parsing + AI-native ADS design methodology + restaurant BI formulas playbook)" width="100%"/>
+  <img src="https://raw.githubusercontent.com/maojiebc/majia-guanyuan/main/docs/architecture.png" alt="majia-guanyuan v3.5.6 · Majia Battle-Tested Edition architecture: official family routing layer (guancli 1.0.80 query / guanvis 0.1.68 card-build & publish & screenshot & live / guanetl 0.1.48 ETL / guanwf 0.1.848 dataflow / guands 0.1.43 data sources / guanmetric 0.1.26 metric writes, six components) + this skill's battle-tested layer 3 pillars — ① governance & engine traps (Part B whole-warehouse ETL governance judgment + 10-category engine error manual + dual-source field audit + B-17 full-chain rewrite/ExecPlan) ② front-end injection & publish state machine (Part C custom chart HTML/JS injection debugging + Part C-12 HTML application dashboard descriptor patch linking dataView + Part D v7 draft-release state-machine bypass + customChart autoBootstrap + mobile phoneLayout ZIP inject) ③ reverse-engineering & methodology (Part E SuperApp open-app reverse-engineering + legacy form compatibility + LLM bridge ILLEGAL_JSON_RES triple-path parsing + AI-native ADS design methodology + restaurant BI formulas playbook)" width="100%"/>
 </p>
 
 | Layer | What you want | Goes to |
 |---|---|---|
 | 🧭 **Routing layer** | Query data, build cards, reports, standard ETL / dataset CRUD | The official family (`guancli` / `guanvis` / `guanetl` / `guanwf` / `guands` / `guanmetric`) |
+| **Dashboard evidence** | Draft definitions, page-scoped raw samples, exact row/field assertions and change review | [dashboard-evidence.md](references/dashboard-evidence.md) |
 | 🅱️ **Part B** | Whole-warehouse ETL governance + engine error manual + dual-source field audit | "Scan ETLs and tell me what to delete" / "Why does direct-save fail?" / "Is this field cut safe?" |
 | 🅱️ **B-17** | Full-chain rewrite methodology | "Rewrite this SmartETL chain as pure SQL" / "Replica page verification / card-level comparison" |
 | 🆎 **Part C / C-12** | Custom chart injection debugging + HTML application dashboard + store mobile scorecard | "payload_json parsing fails" / "fixed card misaligned" / "more advanced / application dashboard" / "franchise-owner phone scorecard" |
@@ -390,11 +399,11 @@ This skill stands on the shoulders of multiple predecessors and experience contr
 
 ## 📋 Version History
 
-**Latest: V3.2.2** (2026-09-23) — Sync the current mobile scorecard: store-code badges, code-based customer identity, observation windows, cross-day dine-in repurchase and top-quartile benchmarks. Includes sanitized source, an offline demo, 28 SQL steps and a guide to diagnosing duplicated order revenue. See [V2 example](examples/store-mobile-scorecard-v2/README.md).
+**Latest: V3.5.6** (2026-12-14) — Tracks CLI 1.0.80 and explains when to combine metric queries, how to verify card dates and values, and how to check workflow outputs.
 
-**V3.2.0** (2026-09-15) — Mobile scorecard V2: dedicated ETL, revenue-ranked store filters, consistent typography, frozen detail tables, deterministic alerts and coupon conversion details. [Offline V2 example](examples/store-mobile-scorecard-v2/README.md), [implementation guide](references/part-c-store-mobile-scorecard-v2.md), and [coupon linkage diagnosis](references/coupon-order-link-diagnosis.md). All displayed data is synthetic; official CLI pins are unchanged.
+**V3.5.5** (2026-12-07) — Tracks official CLI 1.0.79 and clarifies dashboard date ranges, workflow SQL formatting, and interrupted first saves.
 
-**V3.1.12** (2026-09-14) — Mobile scorecard V1 guide and offline example, retained as an archive.
+**V3.5.4** (2026-11-30) — Aligns with official CLI 1.0.77 and updates how to read local analysis results, verify SQL fields, and check page publish settings.
 
 Full changelog: [CHANGELOG.md](CHANGELOG.md) or [GitHub Releases](https://github.com/maojiebc/majia-guanyuan/releases).
 
